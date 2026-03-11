@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz interactif – Identifier ses tendances dominantes de leadership</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: transparent;
+      color: #1f2937;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 980px;
+      min-height: 700px;
+      margin: 0 auto;
+      padding: 24px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 1px solid #e2e8f0;
+      border-radius: 20px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+    }
+
+    .badge {
+      display: inline-block;
+      margin-bottom: 14px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0 0 10px 0;
+      font-size: 30px;
+      line-height: 1.2;
+      color: #0f172a;
+    }
+
+    .intro {
+      margin: 0 0 18px 0;
+      color: #475569;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .info-card {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .info-card h3 {
+      margin: 0 0 10px 0;
+      font-size: 16px;
+      color: #111827;
+    }
+
+    .info-card ul {
+      margin: 0;
+      padding-left: 18px;
+      color: #475569;
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    .quiz-card {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 18px;
+      padding: 24px;
+    }
+
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .axis {
+      font-size: 13px;
+      font-weight: 700;
+      color: #2563eb;
+      background: #eff6ff;
+      padding: 6px 10px;
+      border-radius: 999px;
+    }
+
+    .progress {
+      font-size: 14px;
+      color: #64748b;
+    }
+
+    .question {
+      font-size: 22px;
+      line-height: 1.4;
+      font-weight: 700;
+      color: #111827;
+      margin: 10px 0 20px 0;
+    }
+
+    .answers {
+      display: grid;
+      gap: 14px;
+    }
+
+    .answer {
+      width: 100%;
+      border: 1px solid #d1d5db;
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 16px 18px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .answer:hover {
+      border-color: #93c5fd;
+      background: #f8fbff;
+      transform: translateY(-1px);
+    }
+
+    .answer-label {
+      display: inline-block;
+      font-weight: 700;
+      color: #1d4ed8;
+      margin-bottom: 6px;
+    }
+
+    .answer-text {
+      display: block;
+      color: #111827;
+      line-height: 1.5;
+      font-size: 15px;
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 22px;
+      flex-wrap: wrap;
+    }
+
+    .note {
+      font-size: 14px;
+      color: #64748b;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: #e5e7eb;
+      color: #111827;
+    }
+
+    .btn-secondary:hover {
+      background: #d1d5db;
+    }
+
+    .results h2 {
+      margin: 0 0 12px 0;
+      font-size: 28px;
+      color: #0f172a;
+    }
+
+    .results p {
+      color: #475569;
+      line-height: 1.6;
+    }
+
+    .profile-main {
+      margin: 18px 0;
+      padding: 18px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #eff6ff 0%, #f8fbff 100%);
+      border: 1px solid #bfdbfe;
+    }
+
+    .profile-main h3 {
+      margin: 0 0 8px 0;
+      font-size: 22px;
+      color: #1e3a8a;
+    }
+
+    .scores {
+      display: grid;
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .score-row {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .score-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #111827;
+    }
+
+    .bar {
+      width: 100%;
+      height: 10px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    .fill-structurant {
+      background: #2563eb;
+    }
+
+    .fill-mobilisateur {
+      background: #7c3aed;
+    }
+
+    .fill-adaptatif {
+      background: #0f766e;
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .profile-card {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .profile-card h4 {
+      margin: 0 0 10px 0;
+      font-size: 17px;
+      color: #111827;
+    }
+
+    .profile-card ul {
+      margin: 0;
+      padding-left: 18px;
+      color: #475569;
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    @media (max-width: 860px) {
+      .info-grid,
+      .profile-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .app {
+        min-height: 760px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .app {
+        min-height: 780px;
+        padding: 16px;
+        border-radius: 14px;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+
+      .question {
+        font-size: 19px;
+      }
+
+      .footer {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="badge">Activité interactive</div>
+    <h1>Quiz interactif – Identifier ses tendances dominantes de leadership</h1>
+    <p class="intro">
+      Ce quiz vous aide à repérer vos réflexes naturels en situation de leadership,
+      à mieux comprendre vos forces dominantes et vos zones de vigilance,
+      et à préparer un travail d’adaptation de posture.
+    </p>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <h3>Objectifs</h3>
+        <ul>
+          <li>Identifier ses réflexes naturels en situation de leadership</li>
+          <li>Comprendre ses forces dominantes et ses zones de vigilance</li>
+          <li>Préparer le travail sur l’adaptation de posture</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3>Principes du quiz</h3>
+        <ul>
+          <li>12 questions issues des extraits structurants fournis</li>
+          <li>Choix forcé A / B</li>
+          <li>Pas de bonnes ou de mauvaises réponses</li>
+          <li>Résultat : profil de tendances, pas une étiquette figée</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="quiz-card">
+      <div id="content"></div>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        axis: "Axe 1 – Communication",
+        question: "Lors d’un match décisif, je privilégie :",
+        a: "Des consignes courtes, claires, sans ambiguïté",
+        b: "Un message plus nuancé, tenant compte de l’état émotionnel du groupe",
+        scoreA: { structurant: 2, mobilisateur: 0, adaptatif: 0 },
+        scoreB: { structurant: 0, mobilisateur: 2, adaptatif: 1 }
+      },
+      {
+        axis: "Axe 1 – Communication",
+        question: "Après une contre-performance, je communique surtout :",
+        a: "À partir de faits précis (statistiques, actions, choix tactiques)",
+        b: "À partir du ressenti, de l’énergie et de la dynamique collective",
+        scoreA: { structurant: 2, mobilisateur: 0, adaptatif: 1 },
+        scoreB: { structurant: 0, mobilisateur: 2, adaptatif: 0 }
+      },
+      {
+        axis: "Axe 1 – Communication",
+        question: "En réunion d’équipe, je m’adresse en priorité :",
+        a: "Au groupe dans son ensemble",
+        b: "Aux individus selon leur rôle et leur sensibilité",
+        scoreA: { structurant: 1, mobilisateur: 0, adaptatif: 1 },
+        scoreB: { structurant: 0, mobilisateur: 2, adaptatif: 1 }
+      },
+      {
+        axis: "Axe 2 – Prise de décision",
+        question: "En situation d’urgence, je décide plutôt :",
+        a: "Seul, rapidement",
+        b: "Après un échange, même bref",
+        scoreA: { structurant: 2, mobilisateur: 0, adaptatif: 0 },
+        scoreB: { structurant: 0, mobilisateur: 1, adaptatif: 2 }
+      },
+      {
+        axis: "Axe 2 – Prise de décision",
+        question: "Quand une décision est contestée :",
+        a: "Je rappelle le cadre et maintiens mon choix",
+        b: "J’explique, j’ajuste si nécessaire",
+        scoreA: { structurant: 2, mobilisateur: 0, adaptatif: 0 },
+        scoreB: { structurant: 0, mobilisateur: 1, adaptatif: 2 }
+      },
+      {
+        axis: "Axe 2 – Prise de décision",
+        question: "Dans mon fonctionnement idéal :",
+        a: "Le coach tranche",
+        b: "Le collectif co-construit",
+        scoreA: { structurant: 2, mobilisateur: 0, adaptatif: 0 },
+        scoreB: { structurant: 0, mobilisateur: 2, adaptatif: 1 }
+      },
+      {
+        axis: "Axe 3 – Posture relationnelle",
+        question: "Mon autorité repose surtout sur :",
+        a: "Mon rôle, mon statut, mon expérience",
+        b: "La relation, la confiance et la cohérence",
+        scoreA: { structurant: 2, mobilisateur: 0, adaptatif: 0 },
+        scoreB: { structurant: 0, mobilisateur: 2, adaptatif: 1 }
+      },
+      {
+        axis: "Axe 3 – Posture relationnelle",
+        question: "Avec mes athlètes, je préfère :",
+        a: "Garder une certaine distance professionnelle",
+        b: "Créer une proximité relationnelle maîtrisée",
+        scoreA: { structurant: 1, mobilisateur: 0, adaptatif: 0 },
+        scoreB: { structurant: 0, mobilisateur: 2, adaptatif: 1 }
+      },
+      {
+        axis: "Axe 3 – Posture relationnelle",
+        question: "Quand un athlète se trompe :",
+        a: "Je corrige rapidement pour éviter la répétition",
+        b: "Je questionne pour favoriser l’apprentissage",
+        scoreA: { structurant: 2, mobilisateur: 0, adaptatif: 0 },
+        scoreB: { structurant: 0, mobilisateur: 1, adaptatif: 2 }
+      },
+      {
+        axis: "Axe 4 – Réaction sous pression",
+        question: "Sous stress, je deviens plutôt :",
+        a: "Directif et orienté action",
+        b: "Réfléchi et analytique",
+        scoreA: { structurant: 2, mobilisateur: 0, adaptatif: 0 },
+        scoreB: { structurant: 0, mobilisateur: 0, adaptatif: 2 }
+      },
+      {
+        axis: "Axe 4 – Réaction sous pression",
+        question: "En cas d’échec collectif :",
+        a: "Je me recentre sur les solutions immédiates",
+        b: "Je prends du recul pour bien analyser la situation",
+        scoreA: { structurant: 1, mobilisateur: 0, adaptatif: 1 },
+        scoreB: { structurant: 0, mobilisateur: 0, adaptatif: 2 }
+      },
+      {
+        axis: "Axe 4 – Réaction sous pression",
+        question: "Quand le contexte change rapidement :",
+        a: "Je m’appuie sur mes repères habituels",
+        b: "J’ajuste mes méthodes",
+        scoreA: { structurant: 2, mobilisateur: 0, adaptatif: 0 },
+        scoreB: { structurant: 0, mobilisateur: 0, adaptatif: 2 }
+      }
+    ];
+
+    const profiles = {
+      structurant: {
+        title: "🔹 Profil 1 – Leader structurant",
+        description: "Vous avez tendance à privilégier une communication directe et factuelle, ainsi que des décisions rapides et centralisées.",
+        strengths: ["Clarté", "Sécurité", "Efficacité en contexte tendu"],
+        vigilance: ["Risque de rigidité", "Faible expression émotionnelle perçue"]
+      },
+      mobilisateur: {
+        title: "🔹 Profil 2 – Leader mobilisateur",
+        description: "Vous vous appuyez davantage sur une communication émotionnelle et un leadership d’influence.",
+        strengths: ["Engagement", "Cohésion", "Climat de confiance"],
+        vigilance: ["Décisions parfois floues", "Difficulté à trancher sous pression"]
+      },
+      adaptatif: {
+        title: "🔹 Profil 3 – Leader adaptatif",
+        description: "Vous ajustez votre communication et vos décisions au contexte, avec une forte sensibilité à la situation.",
+        strengths: ["Agilité", "Intelligence situationnelle"],
+        vigilance: ["Lisibilité du cadre", "Perception d’incohérence si mal expliqué"]
+      }
+    };
+
+    let currentQuestion = 0;
+    let scores = {
+      structurant: 0,
+      mobilisateur: 0,
+      adaptatif: 0
+    };
+
+    const content = document.getElementById("content");
+
+    function renderQuestion() {
+      const q = questions[currentQuestion];
+
+      content.innerHTML = `
+        <div class="meta">
+          <div class="axis">${q.axis}</div>
+          <div class="progress">Question ${currentQuestion + 1} sur ${questions.length}</div>
+        </div>
+
+        <div class="question">${q.question}</div>
+
+        <div class="answers">
+          <button class="answer" onclick="chooseAnswer('a')">
+            <span class="answer-label">A</span>
+            <span class="answer-text">${q.a}</span>
+          </button>
+
+          <button class="answer" onclick="chooseAnswer('b')">
+            <span class="answer-label">B</span>
+            <span class="answer-text">${q.b}</span>
+          </button>
+        </div>
+
+        <div class="footer">
+          <div class="note">Répondez spontanément : il n’y a pas de bonne ou de mauvaise réponse.</div>
+          <button class="btn btn-secondary" onclick="restartQuiz()">Recommencer</button>
+        </div>
+      `;
+    }
+
+    function chooseAnswer(option) {
+      const q = questions[currentQuestion];
+      const selectedScores = option === 'a' ? q.scoreA : q.scoreB;
+
+      scores.structurant += selectedScores.structurant;
+      scores.mobilisateur += selectedScores.mobilisateur;
+      scores.adaptatif += selectedScores.adaptatif;
+
+      currentQuestion++;
+
+      if (currentQuestion < questions.length) {
+        renderQuestion();
+      } else {
+        renderResults();
+      }
+    }
+
+    function getDominantProfile() {
+      const entries = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+      return entries[0][0];
+    }
+
+    function getPercentage(value, total) {
+      if (total === 0) return 0;
+      return Math.round((value / total) * 100);
+    }
+
+    function renderProfileCard(profileKey) {
+      const profile = profiles[profileKey];
+      return `
+        <div class="profile-card">
+          <h4>${profile.title}</h4>
+          <p>${profile.description}</p>
+          <strong>Forces</strong>
+          <ul>
+            ${profile.strengths.map(item => `<li>${item}</li>`).join("")}
+          </ul>
+          <strong>Points de vigilance</strong>
+          <ul>
+            ${profile.vigilance.map(item => `<li>${item}</li>`).join("")}
+          </ul>
+        </div>
+      `;
+    }
+
+    function renderResults() {
+      const total = scores.structurant + scores.mobilisateur + scores.adaptatif;
+      const dominant = getDominantProfile();
+      const mainProfile = profiles[dominant];
+
+      content.innerHTML = `
+        <div class="results">
+          <h2>Votre profil de tendances</h2>
+          <p>
+            Ce résultat met en évidence une <strong>tendance dominante</strong>.
+            Il ne s’agit pas d’une étiquette figée, mais d’un point d’appui pour réfléchir
+            à votre posture de leadership et à vos marges d’adaptation.
+          </p>
+
+          <div class="profile-main">
+            <h3>${mainProfile.title}</h3>
+            <p>${mainProfile.description}</p>
+          </div>
+
+          <div class="scores">
+            <div class="score-row">
+              <div class="score-top">
+                <span>Leader structurant</span>
+                <span>${scores.structurant} pts · ${getPercentage(scores.structurant, total)}%</span>
+              </div>
+              <div class="bar">
+                <div class="bar-fill fill-structurant" style="width:${getPercentage(scores.structurant, total)}%"></div>
+              </div>
+            </div>
+
+            <div class="score-row">
+              <div class="score-top">
+                <span>Leader mobilisateur</span>
+                <span>${scores.mobilisateur} pts · ${getPercentage(scores.mobilisateur, total)}%</span>
+              </div>
+              <div class="bar">
+                <div class="bar-fill fill-mobilisateur" style="width:${getPercentage(scores.mobilisateur, total)}%"></div>
+              </div>
+            </div>
+
+            <div class="score-row">
+              <div class="score-top">
+                <span>Leader adaptatif</span>
+                <span>${scores.adaptatif} pts · ${getPercentage(scores.adaptatif, total)}%</span>
+              </div>
+              <div class="bar">
+                <div class="bar-fill fill-adaptatif" style="width:${getPercentage(scores.adaptatif, total)}%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="profile-grid">
+            ${renderProfileCard("structurant")}
+            ${renderProfileCard("mobilisateur")}
+            ${renderProfileCard("adaptatif")}
+          </div>
+
+          <div class="footer">
+            <div class="note">Utilisez ce résultat comme base de réflexion sur vos automatismes et votre capacité d’adaptation.</div>
+            <button class="btn btn-secondary" onclick="restartQuiz()">Recommencer</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function restartQuiz() {
+      currentQuestion = 0;
+      scores = {
+        structurant: 0,
+        mobilisateur: 0,
+        adaptatif: 0
+      };
+      renderQuestion();
+    }
+
+    renderQuestion();
+  </script>
+</body>
+</html>
